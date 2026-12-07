@@ -18,14 +18,55 @@ def get_data():
 
 @app.route("/name_search")
 def name_search():
-    name = request.args["q"]
-
-    try:
-        # Check if the name requested exists
-        if data[]["first_name"] == name
+    try: 
+        name = request.args["q"]
+        if len(name) == 0:
+        # Check if the name was included in the input
+            return {"message": "Invalid input parameter"}, 422
+        else:
+            is_number = False
             
-        
+            for n in name:
+                for i in range(0, 10):
+                    if n == str(i):
+                        is_number = True
+            if is_number:
+                return {"message": "Invalid input parameter"}, 422
+            else:
+                found = ""
+                for employee in data:
+                    if employee["first_name"] == name: 
+                        found = employee
+                if len(found) > 0:
+                    return {"message": f"{found}"}, 200
+                else:
+                    return {"message": "Person not found"}, 404
+    except KeyError:
+        return {"message": "Invalid input parameter"}, 400
 
+@app.route("/count")
+def count():
+    try:
+        return {"message": f"data count: {len(data)}"}
+    except NameError:
+        return {"message": "Data not defined"}, 500
+
+@app.route("/person/<uuid:id>")
+def find_by_uuid(id):
+    for person in data:
+        if person["id"] == str(id):
+            return person
+    return {"message": "Person not found"}, 404
+          
+@app.route("/person/<uuid:id>", methods=['DELETE'])
+def delete_by_uuid(id):
+    for person in data:
+        if person["id"] == str(id):
+            data.remove(person)
+            return {"message": f"person with {id} deleted"}, 200
+    return {"message": "Person not found"}, 404
+
+# Database
 data = [
     {
         "id": "3b58aade-8415-49dd-88db-8d7bce14932a",
