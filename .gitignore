@@ -1,6 +1,7 @@
 cat > .gitignore <<'EOF'
 # Virtual environment
 jupyter_env/
+flask_venv/
 
 # Python
 __pycache__/
