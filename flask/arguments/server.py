@@ -66,11 +66,28 @@ def delete_by_uuid(id):
             return {"message": f"person with {id} deleted"}, 200
     return {"message": "Person not found"}, 404
 
+@app.route("/person", methods=['POST'])
+def add_by_uuid():
+    new_person = request.get_json()
+
+    if not new_person:
+        return {"message": "Person not found"}, 422
+    try:
+        data.append(new_person)
+    except NameError:
+        return {"message": "data not defined"}, 500
+    return {"message": f"{new_person['id']} added"}, 200
+
+@app.errorhandler("Exception")
+def handle_exception(e):
+    return {"message": str(e)}, 500
+
+
 # Database
 data = [
     {
         "id": "3b58aade-8415-49dd-88db-8d7bce14932a",
-        "first_name": "Tanya",
+        :        "first_name": "Tanya",
         "last_name": "Slad",
         "graduation_year": 1996,
         "address": "043 Heath Hill",
