@@ -9,6 +9,7 @@ Coursera - IBM Full Stack developer
 * [Pandas](#pandas)
 * [APIs and Data Collection](#apis-and-data-collection)
 * [Python Coding Practices and Packaging Concepts](#python-coding-practices-and-packaging-concepts)
+* [Flask](#flask))
 
 ## Basics
 
@@ -986,3 +987,41 @@ class TestMyFunction(unittest.TestCase):
 unittest.main()
 ```
 
+# Flask
+## Flask
+Used to instantiate an object of the Flask class named app.
+```py
+python from flask import Flask app = Flask(__name__)
+```
+
+## @app.route decorator
+A decorator in Flask used to map URLs to specific functions in a Flask application.
+
+```py
+python @app.route('/') def hello_world(): return "My first Flask application in action!"
+```
+
+## 200 OK status
+Flask servers automatically return a 200 OK status when you return from the @app.route method. 200 is also returned by default when you use the jsonify() method to respond to a request. A successful response with a status code of 200 will be sent back when the given code executes.
+
+```py
+python @app.route('/') def hello_world(): return ("My first Flask application in action!", 200)
+```
+
+## HTTP Client Error Codes (4xx)
+**400** indicates an invalid request. This status could imply the parameters are missing or improper or the request is invalid in another way.
+**401** indicates the credentials are missing or invalid.
+**403** implies that the client credentials are not sufficient to fulfill the request.
+**404** If the server is unable to find the resource, it returns a 404 status.
+**405** Method Not Allowed indicates that the HTTP method used for the request is not supported for the requested resource.
+**422** indicates that the server understands the request but cannot process the content because it is semantically invalid.
+
+```py
+python @app.route('/') def search_response(): query = request.args.get("q") if not query: return {"error_message": "Input parameter missing"}, 422 # fetch the resource from the database resource = fetch_from_database(query) if resource: return {"message": resource} else: return {"error_message": "Resource not found"}, 404
+```
+
+## Error 500
+500 is used when there is an error on the server.
+```py
+python @app.errorhandler(500) def server_error(error): return {"message": "Something went wrong on the server"}, 500
+```
